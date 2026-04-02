@@ -1,0 +1,887 @@
+USE [Ych]
+GO
+/****** Object:  Table [dbo].[DiscountPartners]    Script Date: 02.04.2026 22:21:26 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[DiscountPartners](
+	[Id_discount] [int] IDENTITY(1,1) NOT NULL,
+	[Id_partner] [int] NULL,
+	[TotalSalesValue] [decimal](10, 2) NULL,
+	[Discount] [decimal](3, 2) NULL,
+	[CalculationDate] [datetime] NULL,
+ CONSTRAINT [PK_DiscountPartners] PRIMARY KEY CLUSTERED 
+(
+	[Id_discount] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[Employee]    Script Date: 02.04.2026 22:21:27 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Employee](
+	[Id_employee] [int] IDENTITY(1,1) NOT NULL,
+	[Name] [nvarchar](max) NULL,
+	[Surname] [nvarchar](max) NULL,
+	[Patronumic] [nvarchar](max) NULL,
+	[Birthday] [date] NULL,
+	[PassportSeria] [nvarchar](max) NULL,
+	[PassportNumber] [nvarchar](max) NULL,
+	[BankDetails] [nvarchar](max) NULL,
+	[Id_family] [int] NULL,
+	[Id_health] [int] NULL,
+	[Id_role] [int] NULL,
+ CONSTRAINT [PK_Employee] PRIMARY KEY CLUSTERED 
+(
+	[Id_employee] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[FamilyStatus]    Script Date: 02.04.2026 22:21:27 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[FamilyStatus](
+	[Id_status] [int] IDENTITY(1,1) NOT NULL,
+	[NmaeStatus] [nvarchar](max) NULL,
+ CONSTRAINT [PK_FamilyStatus] PRIMARY KEY CLUSTERED 
+(
+	[Id_status] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[Health]    Script Date: 02.04.2026 22:21:27 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Health](
+	[Id_health] [int] IDENTITY(1,1) NOT NULL,
+	[NameHealth] [nvarchar](max) NULL,
+ CONSTRAINT [PK_Health] PRIMARY KEY CLUSTERED 
+(
+	[Id_health] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[Logins]    Script Date: 02.04.2026 22:21:27 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Logins](
+	[Id_login] [int] IDENTITY(1,1) NOT NULL,
+	[Login] [nvarchar](max) NULL,
+	[Password] [nvarchar](max) NULL,
+	[Id_user] [int] NULL,
+ CONSTRAINT [PK_Logins] PRIMARY KEY CLUSTERED 
+(
+	[Id_login] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[Partners]    Script Date: 02.04.2026 22:21:27 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Partners](
+	[Id_partner] [int] IDENTITY(1,1) NOT NULL,
+	[NamePartner] [nvarchar](max) NULL,
+	[Id_type] [int] NULL,
+	[UrAdress] [nvarchar](max) NULL,
+	[INN] [nvarchar](max) NULL,
+	[SurnameDirector] [nvarchar](max) NULL,
+	[NameDirector] [nvarchar](max) NULL,
+	[PatronumicDirector] [nvarchar](max) NULL,
+	[Phone] [nvarchar](max) NULL,
+	[Email] [nvarchar](max) NULL,
+	[Logo] [nvarchar](max) NULL,
+	[Raiting] [decimal](5, 2) NULL,
+ CONSTRAINT [PK_Partners] PRIMARY KEY CLUSTERED 
+(
+	[Id_partner] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[Products]    Script Date: 02.04.2026 22:21:27 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Products](
+	[Id_product] [int] IDENTITY(1,1) NOT NULL,
+	[Articul] [nvarchar](max) NULL,
+	[NameProduct] [nvarchar](max) NULL,
+	[Description] [nvarchar](max) NULL,
+	[MinPrice] [decimal](10, 2) NULL,
+	[Id_size] [int] NULL,
+	[WeightNETTO] [nvarchar](max) NULL,
+	[WeightBRUTTO] [nvarchar](max) NULL,
+	[CostPrice] [decimal](10, 2) NULL,
+	[Id_type] [int] NULL,
+ CONSTRAINT [PK_Products] PRIMARY KEY CLUSTERED 
+(
+	[Id_product] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[ProductsMaterial]    Script Date: 02.04.2026 22:21:27 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[ProductsMaterial](
+	[Id_prodmaterial] [int] IDENTITY(1,1) NOT NULL,
+	[Id_material] [int] NULL,
+	[Id_product] [int] NULL,
+ CONSTRAINT [PK_ProductsMaterial] PRIMARY KEY CLUSTERED 
+(
+	[Id_prodmaterial] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[ProductType]    Script Date: 02.04.2026 22:21:27 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[ProductType](
+	[Id_prodtype] [int] IDENTITY(1,1) NOT NULL,
+	[NameProdType] [nvarchar](max) NULL,
+	[Coefficient] [nvarchar](max) NULL,
+ CONSTRAINT [PK_ProductType] PRIMARY KEY CLUSTERED 
+(
+	[Id_prodtype] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[ProductWorkshop]    Script Date: 02.04.2026 22:21:27 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[ProductWorkshop](
+	[Id_prodwork] [int] IDENTITY(1,1) NOT NULL,
+	[Id_product] [int] NULL,
+	[Id_workshop] [int] NULL,
+	[TimeMake] [nvarchar](max) NULL,
+ CONSTRAINT [PK_ProductWorkshop] PRIMARY KEY CLUSTERED 
+(
+	[Id_prodwork] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[Request]    Script Date: 02.04.2026 22:21:27 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Request](
+	[Id_request] [int] IDENTITY(1,1) NOT NULL,
+	[Id_partner] [int] NULL,
+	[Manager] [int] NULL,
+	[RequestDate] [datetime] NULL,
+	[Id_status] [int] NULL,
+	[TotalAmountReq] [decimal](10, 2) NULL,
+ CONSTRAINT [PK_Request] PRIMARY KEY CLUSTERED 
+(
+	[Id_request] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[RequestDetails]    Script Date: 02.04.2026 22:21:27 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[RequestDetails](
+	[Id_detailsreq] [int] IDENTITY(1,1) NOT NULL,
+	[Id_request] [int] NULL,
+	[Id_product] [int] NULL,
+	[Quantity] [int] NULL,
+ CONSTRAINT [PK_RequestDetails] PRIMARY KEY CLUSTERED 
+(
+	[Id_detailsreq] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[Role]    Script Date: 02.04.2026 22:21:27 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Role](
+	[Id_role] [int] IDENTITY(1,1) NOT NULL,
+	[NameRole] [nvarchar](max) NULL,
+ CONSTRAINT [PK_Role] PRIMARY KEY CLUSTERED 
+(
+	[Id_role] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[SaleHistory]    Script Date: 02.04.2026 22:21:27 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[SaleHistory](
+	[Id_sale] [int] IDENTITY(1,1) NOT NULL,
+	[Id_product] [int] NULL,
+	[Quantity] [int] NULL,
+	[Id_point] [int] NULL,
+	[Amount] [decimal](10, 2) NULL,
+ CONSTRAINT [PK_SaleHistory] PRIMARY KEY CLUSTERED 
+(
+	[Id_sale] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[SalePoint]    Script Date: 02.04.2026 22:21:27 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[SalePoint](
+	[Id_point] [int] IDENTITY(1,1) NOT NULL,
+	[NamePoint] [nvarchar](max) NULL,
+	[AdressPoint] [nvarchar](max) NULL,
+	[Id_partner] [int] NULL,
+ CONSTRAINT [PK_SalePoint] PRIMARY KEY CLUSTERED 
+(
+	[Id_point] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[SizeUpakovka]    Script Date: 02.04.2026 22:21:27 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[SizeUpakovka](
+	[Id_size] [int] IDENTITY(1,1) NOT NULL,
+	[Width] [nvarchar](max) NULL,
+	[Height] [nvarchar](max) NULL,
+	[Length] [nvarchar](max) NULL,
+ CONSTRAINT [PK_SizeUpakovka] PRIMARY KEY CLUSTERED 
+(
+	[Id_size] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[Status]    Script Date: 02.04.2026 22:21:27 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Status](
+	[Id_status] [int] IDENTITY(1,1) NOT NULL,
+	[NameStatus] [nvarchar](max) NULL,
+ CONSTRAINT [PK_Status] PRIMARY KEY CLUSTERED 
+(
+	[Id_status] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[TypeMaterial]    Script Date: 02.04.2026 22:21:27 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[TypeMaterial](
+	[Id_type_material] [int] IDENTITY(1,1) NOT NULL,
+	[Name_material] [nvarchar](max) NULL,
+	[LostProcent] [decimal](5, 2) NULL,
+ CONSTRAINT [PK_TypeMaterial] PRIMARY KEY CLUSTERED 
+(
+	[Id_type_material] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[TypeOfBusiness]    Script Date: 02.04.2026 22:21:27 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[TypeOfBusiness](
+	[Id_type] [int] IDENTITY(1,1) NOT NULL,
+	[NameBusiness] [nvarchar](50) NULL,
+ CONSTRAINT [PK_TypeOfBusiness] PRIMARY KEY CLUSTERED 
+(
+	[Id_type] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[TypeWorkshop]    Script Date: 02.04.2026 22:21:27 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[TypeWorkshop](
+	[Id_type_workshop] [int] IDENTITY(1,1) NOT NULL,
+	[NameTypeWorkshop] [nvarchar](max) NULL,
+ CONSTRAINT [PK_TypeWorkshop] PRIMARY KEY CLUSTERED 
+(
+	[Id_type_workshop] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[Workshop]    Script Date: 02.04.2026 22:21:27 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Workshop](
+	[Id_workshop] [int] IDENTITY(1,1) NOT NULL,
+	[NameWorkshop] [nvarchar](max) NULL,
+	[CountPeople] [int] NULL,
+	[Id_type] [int] NULL,
+	[Id_employee] [int] NULL,
+ CONSTRAINT [PK_Workshop] PRIMARY KEY CLUSTERED 
+(
+	[Id_workshop] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+SET IDENTITY_INSERT [dbo].[DiscountPartners] ON 
+
+INSERT [dbo].[DiscountPartners] ([Id_discount], [Id_partner], [TotalSalesValue], [Discount], [CalculationDate]) VALUES (1, 1, CAST(482780.00 AS Decimal(10, 2)), CAST(0.05 AS Decimal(3, 2)), CAST(N'2026-01-02T00:00:00.000' AS DateTime))
+INSERT [dbo].[DiscountPartners] ([Id_discount], [Id_partner], [TotalSalesValue], [Discount], [CalculationDate]) VALUES (2, 2, CAST(216907.00 AS Decimal(10, 2)), CAST(0.03 AS Decimal(3, 2)), CAST(N'2026-01-02T00:00:00.000' AS DateTime))
+INSERT [dbo].[DiscountPartners] ([Id_discount], [Id_partner], [TotalSalesValue], [Discount], [CalculationDate]) VALUES (3, 3, CAST(299860.00 AS Decimal(10, 2)), CAST(0.05 AS Decimal(3, 2)), CAST(N'2026-01-02T00:00:00.000' AS DateTime))
+INSERT [dbo].[DiscountPartners] ([Id_discount], [Id_partner], [TotalSalesValue], [Discount], [CalculationDate]) VALUES (4, 4, CAST(244009.00 AS Decimal(10, 2)), CAST(0.03 AS Decimal(3, 2)), CAST(N'2026-01-02T00:00:00.000' AS DateTime))
+INSERT [dbo].[DiscountPartners] ([Id_discount], [Id_partner], [TotalSalesValue], [Discount], [CalculationDate]) VALUES (5, 5, CAST(177509.00 AS Decimal(10, 2)), CAST(0.02 AS Decimal(3, 2)), CAST(N'2026-01-02T00:00:00.000' AS DateTime))
+INSERT [dbo].[DiscountPartners] ([Id_discount], [Id_partner], [TotalSalesValue], [Discount], [CalculationDate]) VALUES (6, 6, CAST(343600.00 AS Decimal(10, 2)), CAST(0.05 AS Decimal(3, 2)), CAST(N'2026-01-02T00:00:00.000' AS DateTime))
+INSERT [dbo].[DiscountPartners] ([Id_discount], [Id_partner], [TotalSalesValue], [Discount], [CalculationDate]) VALUES (7, 7, CAST(131560.00 AS Decimal(10, 2)), CAST(0.02 AS Decimal(3, 2)), CAST(N'2026-01-02T00:00:00.000' AS DateTime))
+INSERT [dbo].[DiscountPartners] ([Id_discount], [Id_partner], [TotalSalesValue], [Discount], [CalculationDate]) VALUES (8, 8, CAST(75900.00 AS Decimal(10, 2)), CAST(0.02 AS Decimal(3, 2)), CAST(N'2026-01-02T00:00:00.000' AS DateTime))
+INSERT [dbo].[DiscountPartners] ([Id_discount], [Id_partner], [TotalSalesValue], [Discount], [CalculationDate]) VALUES (9, 9, CAST(103960.00 AS Decimal(10, 2)), CAST(0.03 AS Decimal(3, 2)), CAST(N'2026-01-02T00:00:00.000' AS DateTime))
+INSERT [dbo].[DiscountPartners] ([Id_discount], [Id_partner], [TotalSalesValue], [Discount], [CalculationDate]) VALUES (10, 10, CAST(46750.00 AS Decimal(10, 2)), CAST(0.01 AS Decimal(3, 2)), CAST(N'2026-01-02T00:00:00.000' AS DateTime))
+SET IDENTITY_INSERT [dbo].[DiscountPartners] OFF
+GO
+SET IDENTITY_INSERT [dbo].[Employee] ON 
+
+INSERT [dbo].[Employee] ([Id_employee], [Name], [Surname], [Patronumic], [Birthday], [PassportSeria], [PassportNumber], [BankDetails], [Id_family], [Id_health], [Id_role]) VALUES (1, N'Иван', N'Петров', N'Иванович', CAST(N'1985-03-15' AS Date), N'1234', N'567890', N'40817810000000000001', 2, 1, 1)
+INSERT [dbo].[Employee] ([Id_employee], [Name], [Surname], [Patronumic], [Birthday], [PassportSeria], [PassportNumber], [BankDetails], [Id_family], [Id_health], [Id_role]) VALUES (2, N'Елена', N'Смирнова', N'Алексеевна', CAST(N'1990-07-22' AS Date), N'2345', N'678901', N'40817810000000000002', 2, 2, 2)
+INSERT [dbo].[Employee] ([Id_employee], [Name], [Surname], [Patronumic], [Birthday], [PassportSeria], [PassportNumber], [BankDetails], [Id_family], [Id_health], [Id_role]) VALUES (3, N'Михаил', N'Кузнецов', N'Дмитриевич', CAST(N'1988-11-10' AS Date), N'3456', N'789012', N'40817810000000000003', 1, 1, 2)
+INSERT [dbo].[Employee] ([Id_employee], [Name], [Surname], [Patronumic], [Birthday], [PassportSeria], [PassportNumber], [BankDetails], [Id_family], [Id_health], [Id_role]) VALUES (4, N'Анна', N'Васильева', N'Сергеевна', CAST(N'1992-04-18' AS Date), N'4567', N'890123', N'40817810000000000004', 1, 2, 2)
+INSERT [dbo].[Employee] ([Id_employee], [Name], [Surname], [Patronumic], [Birthday], [PassportSeria], [PassportNumber], [BankDetails], [Id_family], [Id_health], [Id_role]) VALUES (5, N'Сергей', N'Михайлов', N'Николаевич', CAST(N'1980-09-05' AS Date), N'5678', N'901234', N'40817810000000000005', 3, 3, 3)
+INSERT [dbo].[Employee] ([Id_employee], [Name], [Surname], [Patronumic], [Birthday], [PassportSeria], [PassportNumber], [BankDetails], [Id_family], [Id_health], [Id_role]) VALUES (6, N'Татьяна', N'Федорова', N'Владимировна', CAST(N'1985-12-12' AS Date), N'6789', N'012345', N'40817810000000000006', 2, 2, 3)
+INSERT [dbo].[Employee] ([Id_employee], [Name], [Surname], [Patronumic], [Birthday], [PassportSeria], [PassportNumber], [BankDetails], [Id_family], [Id_health], [Id_role]) VALUES (7, N'Алексей', N'Соколов', N'Игоревич', CAST(N'1995-06-25' AS Date), N'7890', N'123456', N'40817810000000000007', 1, 1, 3)
+INSERT [dbo].[Employee] ([Id_employee], [Name], [Surname], [Patronumic], [Birthday], [PassportSeria], [PassportNumber], [BankDetails], [Id_family], [Id_health], [Id_role]) VALUES (8, N'Ольга', N'Новикова', N'Павловна', CAST(N'1991-08-30' AS Date), N'8901', N'234567', N'40817810000000000008', 4, 1, 3)
+INSERT [dbo].[Employee] ([Id_employee], [Name], [Surname], [Patronumic], [Birthday], [PassportSeria], [PassportNumber], [BankDetails], [Id_family], [Id_health], [Id_role]) VALUES (9, N'Дмитрий', N'Морозов', N'Андреевич', CAST(N'1983-02-14' AS Date), N'9012', N'345678', N'40817810000000000009', 2, 2, 4)
+INSERT [dbo].[Employee] ([Id_employee], [Name], [Surname], [Patronumic], [Birthday], [PassportSeria], [PassportNumber], [BankDetails], [Id_family], [Id_health], [Id_role]) VALUES (10, N'Наталья', N'Волкова', N'Евгеньевна', CAST(N'1987-10-19' AS Date), N'0123', N'456789', N'40817810000000000010', 2, 1, 4)
+INSERT [dbo].[Employee] ([Id_employee], [Name], [Surname], [Patronumic], [Birthday], [PassportSeria], [PassportNumber], [BankDetails], [Id_family], [Id_health], [Id_role]) VALUES (11, N'Иван', N'Иванов', N'Иванович', CAST(N'2025-08-01' AS Date), N'666666', N'333333', NULL, 3, 2, 1)
+SET IDENTITY_INSERT [dbo].[Employee] OFF
+GO
+SET IDENTITY_INSERT [dbo].[FamilyStatus] ON 
+
+INSERT [dbo].[FamilyStatus] ([Id_status], [NmaeStatus]) VALUES (1, N'Single')
+INSERT [dbo].[FamilyStatus] ([Id_status], [NmaeStatus]) VALUES (2, N'Married')
+INSERT [dbo].[FamilyStatus] ([Id_status], [NmaeStatus]) VALUES (3, N'Divorced')
+INSERT [dbo].[FamilyStatus] ([Id_status], [NmaeStatus]) VALUES (4, N'Widowed')
+SET IDENTITY_INSERT [dbo].[FamilyStatus] OFF
+GO
+SET IDENTITY_INSERT [dbo].[Health] ON 
+
+INSERT [dbo].[Health] ([Id_health], [NameHealth]) VALUES (1, N'Здоров')
+INSERT [dbo].[Health] ([Id_health], [NameHealth]) VALUES (2, N'Частично здоров')
+INSERT [dbo].[Health] ([Id_health], [NameHealth]) VALUES (3, N'Инвалид 1 группы')
+INSERT [dbo].[Health] ([Id_health], [NameHealth]) VALUES (4, N'Инвалид 2 группы')
+SET IDENTITY_INSERT [dbo].[Health] OFF
+GO
+SET IDENTITY_INSERT [dbo].[Logins] ON 
+
+INSERT [dbo].[Logins] ([Id_login], [Login], [Password], [Id_user]) VALUES (1, N'1', N'1', 1)
+INSERT [dbo].[Logins] ([Id_login], [Login], [Password], [Id_user]) VALUES (2, N'manager1', N'1', 2)
+INSERT [dbo].[Logins] ([Id_login], [Login], [Password], [Id_user]) VALUES (3, N'manager2', N'1', 3)
+INSERT [dbo].[Logins] ([Id_login], [Login], [Password], [Id_user]) VALUES (4, N'manager3', N'1', 4)
+INSERT [dbo].[Logins] ([Id_login], [Login], [Password], [Id_user]) VALUES (5, N'worker1', N'1', 5)
+INSERT [dbo].[Logins] ([Id_login], [Login], [Password], [Id_user]) VALUES (6, N'worker2', N'1', 6)
+INSERT [dbo].[Logins] ([Id_login], [Login], [Password], [Id_user]) VALUES (7, N'worker3', N'1', 7)
+INSERT [dbo].[Logins] ([Id_login], [Login], [Password], [Id_user]) VALUES (8, N'worker4', N'1', 8)
+INSERT [dbo].[Logins] ([Id_login], [Login], [Password], [Id_user]) VALUES (9, N'accountant1', N'1', 9)
+INSERT [dbo].[Logins] ([Id_login], [Login], [Password], [Id_user]) VALUES (10, N'accountant2', N'1', 10)
+INSERT [dbo].[Logins] ([Id_login], [Login], [Password], [Id_user]) VALUES (11, N'admin', N'admin', 11)
+SET IDENTITY_INSERT [dbo].[Logins] OFF
+GO
+SET IDENTITY_INSERT [dbo].[Partners] ON 
+
+INSERT [dbo].[Partners] ([Id_partner], [NamePartner], [Id_type], [UrAdress], [INN], [SurnameDirector], [NameDirector], [PatronumicDirector], [Phone], [Email], [Logo], [Raiting]) VALUES (1, N'Мебель-Стиль', 1, N'г. Москва, ул. Тверская, д. 15', N'770123456789', N'Иванов', N'Сергей', N'Петрович', N'+7 (495) 123-45-67', N'info@mebel-style.ru', N'logo1.png', CAST(4.50 AS Decimal(5, 2)))
+INSERT [dbo].[Partners] ([Id_partner], [NamePartner], [Id_type], [UrAdress], [INN], [SurnameDirector], [NameDirector], [PatronumicDirector], [Phone], [Email], [Logo], [Raiting]) VALUES (2, N'Дом Мебели', 2, N'г. Санкт-Петербург, Невский пр., д. 50', N'780123456789', N'Петров', N'Анна', N'Игоревна', N'+7 (812) 234-56-78', N'contact@dommebeli.ru', N'logo2.png', CAST(4.20 AS Decimal(5, 2)))
+INSERT [dbo].[Partners] ([Id_partner], [NamePartner], [Id_type], [UrAdress], [INN], [SurnameDirector], [NameDirector], [PatronumicDirector], [Phone], [Email], [Logo], [Raiting]) VALUES (3, N'Мебель-Онлайн', 3, N'г. Екатеринбург, ул. Ленина, д. 23', N'660123456789', N'Смирнов', N'Алексе', N'Владимирович', N'+7 (343) 345-67-89', N'sales@mebel-online.ru', N'logo3.png', CAST(4.80 AS Decimal(5, 2)))
+INSERT [dbo].[Partners] ([Id_partner], [NamePartner], [Id_type], [UrAdress], [INN], [SurnameDirector], [NameDirector], [PatronumicDirector], [Phone], [Email], [Logo], [Raiting]) VALUES (4, N'Интерьер-Люкс', 5, N'г. Казань, ул. Баумана, д. 10', N'160123456789', N'Козлова', N'Екатерина', N'Дмитриевна', N'+7 (843) 456-78-90', N'info@interior-lux.ru', N'logo4.png', CAST(4.00 AS Decimal(5, 2)))
+INSERT [dbo].[Partners] ([Id_partner], [NamePartner], [Id_type], [UrAdress], [INN], [SurnameDirector], [NameDirector], [PatronumicDirector], [Phone], [Email], [Logo], [Raiting]) VALUES (5, N'СтройМебель', 4, N'г. Новосибирск, пр. Красный, д. 88', N'540123456789', N'Николаев', N'Дмитрий', N'Александрович', N'+7 (383) 567-89-01', N'zakaz@stroymebel.ru', N'logo5.png', CAST(3.80 AS Decimal(5, 2)))
+INSERT [dbo].[Partners] ([Id_partner], [NamePartner], [Id_type], [UrAdress], [INN], [SurnameDirector], [NameDirector], [PatronumicDirector], [Phone], [Email], [Logo], [Raiting]) VALUES (6, N'Мебель-Сити', 1, N'г. Нижний Новгород, ул. Большая Покровская, д. 45', N'520123456789', N'Андреева', N'Мария', N'Викторовна', N'+7 (831) 678-90-12', N'info@mebel-city.ru', N'logo6.png', CAST(4.30 AS Decimal(5, 2)))
+INSERT [dbo].[Partners] ([Id_partner], [NamePartner], [Id_type], [UrAdress], [INN], [SurnameDirector], [NameDirector], [PatronumicDirector], [Phone], [Email], [Logo], [Raiting]) VALUES (7, N'Фабрика Мебели', 2, N'г. Ростов-на-Дону, пр. Буденновский, д. 67', N'610123456789', N'Тимофеев', N'Павел', N'Сергеевич', N'+7 (863) 789-01-23', N'factory@mebelfabrika.ru', N'logo7.png', CAST(4.60 AS Decimal(5, 2)))
+INSERT [dbo].[Partners] ([Id_partner], [NamePartner], [Id_type], [UrAdress], [INN], [SurnameDirector], [NameDirector], [PatronumicDirector], [Phone], [Email], [Logo], [Raiting]) VALUES (8, N'Мебель-Экспресс', 3, N'г. Самара, ул. Куйбышева, д. 34', N'630123456789', N'Григорьева', N'Ольга', N'Анатольевна', N'+7 (846) 890-12-34', N'express@mebel-express.ru', N'logo8.png', CAST(4.10 AS Decimal(5, 2)))
+INSERT [dbo].[Partners] ([Id_partner], [NamePartner], [Id_type], [UrAdress], [INN], [SurnameDirector], [NameDirector], [PatronumicDirector], [Phone], [Email], [Logo], [Raiting]) VALUES (9, N'Дизайн-Студия', 5, N'г. Уфа, пр. Октября, д. 78', N'020123456789', N'Максимов', N'Артем', N'Ильич', N'+7 (347) 901-23-45', N'studio@design-studio.ru', N'logo9.png', CAST(4.90 AS Decimal(5, 2)))
+INSERT [dbo].[Partners] ([Id_partner], [NamePartner], [Id_type], [UrAdress], [INN], [SurnameDirector], [NameDirector], [PatronumicDirector], [Phone], [Email], [Logo], [Raiting]) VALUES (10, N'Мебель-Холл', 4, N'г. Омск, ул. Ленина, д. 112', N'550123456789', N'Романова', N'Ирина', N'Николаевна', N'+7 (3812) 12-34-56', N'hall@mebel-hall.ru', N'logo10.png', CAST(3.90 AS Decimal(5, 2)))
+SET IDENTITY_INSERT [dbo].[Partners] OFF
+GO
+SET IDENTITY_INSERT [dbo].[Products] ON 
+
+INSERT [dbo].[Products] ([Id_product], [Articul], [NameProduct], [Description], [MinPrice], [Id_size], [WeightNETTO], [WeightBRUTTO], [CostPrice], [Id_type]) VALUES (1, N'1549922', N'Комплект мебели для гостиной Ольха горная', N'Современный комплект мебели для гостиной из массива ольхи', CAST(160507.00 AS Decimal(10, 2)), 3, N'120', N'150', CAST(110000.00 AS Decimal(10, 2)), 1)
+INSERT [dbo].[Products] ([Id_product], [Articul], [NameProduct], [Description], [MinPrice], [Id_size], [WeightNETTO], [WeightBRUTTO], [CostPrice], [Id_type]) VALUES (2, N'1018556', N'Стенка для гостиной Вишня темная', N'Элегантная стенка в темных тонах', CAST(216907.00 AS Decimal(10, 2)), 4, N'140', N'180', CAST(150000.00 AS Decimal(10, 2)), 1)
+INSERT [dbo].[Products] ([Id_product], [Articul], [NameProduct], [Description], [MinPrice], [Id_size], [WeightNETTO], [WeightBRUTTO], [CostPrice], [Id_type]) VALUES (3, N'3028272', N'Прихожая Венге Винтаж', N'Стильная прихожая в стиле винтаж', CAST(24970.00 AS Decimal(10, 2)), 2, N'45', N'60', CAST(18000.00 AS Decimal(10, 2)), 2)
+INSERT [dbo].[Products] ([Id_product], [Articul], [NameProduct], [Description], [MinPrice], [Id_size], [WeightNETTO], [WeightBRUTTO], [CostPrice], [Id_type]) VALUES (4, N'3029272', N'Тумба с вешалкой Дуб натуральный', N'Практичная тумба с вешалкой', CAST(18206.00 AS Decimal(10, 2)), 2, N'35', N'50', CAST(13000.00 AS Decimal(10, 2)), 2)
+INSERT [dbo].[Products] ([Id_product], [Articul], [NameProduct], [Description], [MinPrice], [Id_size], [WeightNETTO], [WeightBRUTTO], [CostPrice], [Id_type]) VALUES (5, N'3028248', N'Прихожая-комплект Дуб темный', N'Полный комплект для прихожей', CAST(177509.00 AS Decimal(10, 2)), 3, N'95', N'120', CAST(125000.00 AS Decimal(10, 2)), 2)
+INSERT [dbo].[Products] ([Id_product], [Articul], [NameProduct], [Description], [MinPrice], [Id_size], [WeightNETTO], [WeightBRUTTO], [CostPrice], [Id_type]) VALUES (6, N'7118827', N'Диван-кровать угловой Книжка', N'Удобный угловой диван-кровать', CAST(85900.00 AS Decimal(10, 2)), 4, N'85', N'110', CAST(60000.00 AS Decimal(10, 2)), 3)
+INSERT [dbo].[Products] ([Id_product], [Articul], [NameProduct], [Description], [MinPrice], [Id_size], [WeightNETTO], [WeightBRUTTO], [CostPrice], [Id_type]) VALUES (7, N'7137981', N'Диван модульный Телескоп', N'Модульный диван трансформер', CAST(75900.00 AS Decimal(10, 2)), 4, N'80', N'105', CAST(55000.00 AS Decimal(10, 2)), 3)
+INSERT [dbo].[Products] ([Id_product], [Articul], [NameProduct], [Description], [MinPrice], [Id_size], [WeightNETTO], [WeightBRUTTO], [CostPrice], [Id_type]) VALUES (8, N'7029787', N'Диван-кровать Соло', N'Компактный диван-кровать', CAST(120345.00 AS Decimal(10, 2)), 3, N'70', N'95', CAST(85000.00 AS Decimal(10, 2)), 3)
+INSERT [dbo].[Products] ([Id_product], [Articul], [NameProduct], [Description], [MinPrice], [Id_size], [WeightNETTO], [WeightBRUTTO], [CostPrice], [Id_type]) VALUES (9, N'7758953', N'Детский диван Выкатной', N'Детский диван с выкатным механизмом', CAST(25990.00 AS Decimal(10, 2)), 2, N'40', N'55', CAST(18000.00 AS Decimal(10, 2)), 3)
+INSERT [dbo].[Products] ([Id_product], [Articul], [NameProduct], [Description], [MinPrice], [Id_size], [WeightNETTO], [WeightBRUTTO], [CostPrice], [Id_type]) VALUES (10, N'6026662', N'Кровать с подъемным механизмом с матрасом 1600х2000 Венге', N'Просторная кровать с подъемным механизмом', CAST(69500.00 AS Decimal(10, 2)), 5, N'110', N'140', CAST(48000.00 AS Decimal(10, 2)), 4)
+INSERT [dbo].[Products] ([Id_product], [Articul], [NameProduct], [Description], [MinPrice], [Id_size], [WeightNETTO], [WeightBRUTTO], [CostPrice], [Id_type]) VALUES (11, N'6159043', N'Кровать с матрасом 90х2000 Венге', N'Односпальная кровать', CAST(55600.00 AS Decimal(10, 2)), 3, N'60', N'85', CAST(38000.00 AS Decimal(10, 2)), 4)
+INSERT [dbo].[Products] ([Id_product], [Articul], [NameProduct], [Description], [MinPrice], [Id_size], [WeightNETTO], [WeightBRUTTO], [CostPrice], [Id_type]) VALUES (12, N'6588376', N'Кровать универсальная Дуб натуральный', N'Универсальная кровать из дуба', CAST(37900.00 AS Decimal(10, 2)), 3, N'65', N'90', CAST(26000.00 AS Decimal(10, 2)), 4)
+INSERT [dbo].[Products] ([Id_product], [Articul], [NameProduct], [Description], [MinPrice], [Id_size], [WeightNETTO], [WeightBRUTTO], [CostPrice], [Id_type]) VALUES (13, N'6758375', N'Кровать с ящиками Ясень белый', N'Кровать с вместительными ящиками', CAST(46750.00 AS Decimal(10, 2)), 4, N'75', N'100', CAST(32000.00 AS Decimal(10, 2)), 4)
+INSERT [dbo].[Products] ([Id_product], [Articul], [NameProduct], [Description], [MinPrice], [Id_size], [WeightNETTO], [WeightBRUTTO], [CostPrice], [Id_type]) VALUES (14, N'2759324', N'Шкаф-купе 3-х дверный Сосна белая', N'Вместительный шкаф-купе', CAST(131560.00 AS Decimal(10, 2)), 5, N'160', N'200', CAST(95000.00 AS Decimal(10, 2)), 5)
+INSERT [dbo].[Products] ([Id_product], [Articul], [NameProduct], [Description], [MinPrice], [Id_size], [WeightNETTO], [WeightBRUTTO], [CostPrice], [Id_type]) VALUES (15, N'2118827', N'Стеллаж Бук натуральный', N'Открытый стеллаж', CAST(38700.00 AS Decimal(10, 2)), 3, N'45', N'65', CAST(27000.00 AS Decimal(10, 2)), 5)
+INSERT [dbo].[Products] ([Id_product], [Articul], [NameProduct], [Description], [MinPrice], [Id_size], [WeightNETTO], [WeightBRUTTO], [CostPrice], [Id_type]) VALUES (16, N'2559898', N'Шкаф 4 дверный с ящиками Ясень серый', N'Большой шкаф с ящиками', CAST(160151.00 AS Decimal(10, 2)), 5, N'170', N'210', CAST(115000.00 AS Decimal(10, 2)), 5)
+INSERT [dbo].[Products] ([Id_product], [Articul], [NameProduct], [Description], [MinPrice], [Id_size], [WeightNETTO], [WeightBRUTTO], [CostPrice], [Id_type]) VALUES (17, N'2259474', N'Шкаф-пенал Береза белый', N'Узкий шкаф-пенал', CAST(40500.00 AS Decimal(10, 2)), 2, N'40', N'55', CAST(28000.00 AS Decimal(10, 2)), 5)
+INSERT [dbo].[Products] ([Id_product], [Articul], [NameProduct], [Description], [MinPrice], [Id_size], [WeightNETTO], [WeightBRUTTO], [CostPrice], [Id_type]) VALUES (18, N'4115947', N'Комод 6 ящиков Вишня светлая', N'Вместительный комод', CAST(61235.00 AS Decimal(10, 2)), 4, N'55', N'75', CAST(43000.00 AS Decimal(10, 2)), 6)
+INSERT [dbo].[Products] ([Id_product], [Articul], [NameProduct], [Description], [MinPrice], [Id_size], [WeightNETTO], [WeightBRUTTO], [CostPrice], [Id_type]) VALUES (19, N'4033136', N'Комод 4 ящика Вишня светлая', N'Средний комод', CAST(41200.00 AS Decimal(10, 2)), 3, N'45', N'65', CAST(29000.00 AS Decimal(10, 2)), 6)
+INSERT [dbo].[Products] ([Id_product], [Articul], [NameProduct], [Description], [MinPrice], [Id_size], [WeightNETTO], [WeightBRUTTO], [CostPrice], [Id_type]) VALUES (20, N'4028048', N'Тумба под ТВ', N'Современная тумба под телевизор', CAST(12350.00 AS Decimal(10, 2)), 2, N'25', N'40', CAST(8500.00 AS Decimal(10, 2)), 6)
+SET IDENTITY_INSERT [dbo].[Products] OFF
+GO
+SET IDENTITY_INSERT [dbo].[ProductsMaterial] ON 
+
+INSERT [dbo].[ProductsMaterial] ([Id_prodmaterial], [Id_material], [Id_product]) VALUES (1, 1, 1)
+INSERT [dbo].[ProductsMaterial] ([Id_prodmaterial], [Id_material], [Id_product]) VALUES (2, 1, 2)
+INSERT [dbo].[ProductsMaterial] ([Id_prodmaterial], [Id_material], [Id_product]) VALUES (3, 2, 3)
+INSERT [dbo].[ProductsMaterial] ([Id_prodmaterial], [Id_material], [Id_product]) VALUES (4, 2, 4)
+INSERT [dbo].[ProductsMaterial] ([Id_prodmaterial], [Id_material], [Id_product]) VALUES (5, 1, 5)
+INSERT [dbo].[ProductsMaterial] ([Id_prodmaterial], [Id_material], [Id_product]) VALUES (6, 1, 6)
+INSERT [dbo].[ProductsMaterial] ([Id_prodmaterial], [Id_material], [Id_product]) VALUES (7, 1, 7)
+INSERT [dbo].[ProductsMaterial] ([Id_prodmaterial], [Id_material], [Id_product]) VALUES (8, 1, 8)
+INSERT [dbo].[ProductsMaterial] ([Id_prodmaterial], [Id_material], [Id_product]) VALUES (9, 3, 9)
+INSERT [dbo].[ProductsMaterial] ([Id_prodmaterial], [Id_material], [Id_product]) VALUES (10, 1, 10)
+INSERT [dbo].[ProductsMaterial] ([Id_prodmaterial], [Id_material], [Id_product]) VALUES (11, 2, 11)
+INSERT [dbo].[ProductsMaterial] ([Id_prodmaterial], [Id_material], [Id_product]) VALUES (12, 2, 12)
+INSERT [dbo].[ProductsMaterial] ([Id_prodmaterial], [Id_material], [Id_product]) VALUES (13, 3, 13)
+INSERT [dbo].[ProductsMaterial] ([Id_prodmaterial], [Id_material], [Id_product]) VALUES (14, 2, 14)
+INSERT [dbo].[ProductsMaterial] ([Id_prodmaterial], [Id_material], [Id_product]) VALUES (15, 1, 15)
+INSERT [dbo].[ProductsMaterial] ([Id_prodmaterial], [Id_material], [Id_product]) VALUES (16, 3, 16)
+INSERT [dbo].[ProductsMaterial] ([Id_prodmaterial], [Id_material], [Id_product]) VALUES (17, 3, 17)
+INSERT [dbo].[ProductsMaterial] ([Id_prodmaterial], [Id_material], [Id_product]) VALUES (18, 1, 18)
+INSERT [dbo].[ProductsMaterial] ([Id_prodmaterial], [Id_material], [Id_product]) VALUES (19, 1, 19)
+INSERT [dbo].[ProductsMaterial] ([Id_prodmaterial], [Id_material], [Id_product]) VALUES (20, 4, 20)
+SET IDENTITY_INSERT [dbo].[ProductsMaterial] OFF
+GO
+SET IDENTITY_INSERT [dbo].[ProductType] ON 
+
+INSERT [dbo].[ProductType] ([Id_prodtype], [NameProdType], [Coefficient]) VALUES (1, N'Гостиные', N'3.5')
+INSERT [dbo].[ProductType] ([Id_prodtype], [NameProdType], [Coefficient]) VALUES (2, N'Прихожие', N'5.6')
+INSERT [dbo].[ProductType] ([Id_prodtype], [NameProdType], [Coefficient]) VALUES (3, N'Мягкая мебель', N'3')
+INSERT [dbo].[ProductType] ([Id_prodtype], [NameProdType], [Coefficient]) VALUES (4, N'Кровати', N'4.7')
+INSERT [dbo].[ProductType] ([Id_prodtype], [NameProdType], [Coefficient]) VALUES (5, N'Шкафы', N'1.5')
+INSERT [dbo].[ProductType] ([Id_prodtype], [NameProdType], [Coefficient]) VALUES (6, N'Комоды', N'2.3')
+SET IDENTITY_INSERT [dbo].[ProductType] OFF
+GO
+SET IDENTITY_INSERT [dbo].[ProductWorkshop] ON 
+
+INSERT [dbo].[ProductWorkshop] ([Id_prodwork], [Id_product], [Id_workshop], [TimeMake]) VALUES (1, 10, 8, N'2')
+INSERT [dbo].[ProductWorkshop] ([Id_prodwork], [Id_product], [Id_workshop], [TimeMake]) VALUES (2, 20, 8, N'2.7')
+INSERT [dbo].[ProductWorkshop] ([Id_prodwork], [Id_product], [Id_workshop], [TimeMake]) VALUES (3, 6, 9, N'4.2')
+INSERT [dbo].[ProductWorkshop] ([Id_prodwork], [Id_product], [Id_workshop], [TimeMake]) VALUES (4, 7, 9, N'4.5')
+INSERT [dbo].[ProductWorkshop] ([Id_prodwork], [Id_product], [Id_workshop], [TimeMake]) VALUES (5, 8, 9, N'4.7')
+INSERT [dbo].[ProductWorkshop] ([Id_prodwork], [Id_product], [Id_workshop], [TimeMake]) VALUES (6, 9, 9, N'4')
+INSERT [dbo].[ProductWorkshop] ([Id_prodwork], [Id_product], [Id_workshop], [TimeMake]) VALUES (7, 11, 9, N'5.5')
+INSERT [dbo].[ProductWorkshop] ([Id_prodwork], [Id_product], [Id_workshop], [TimeMake]) VALUES (8, 2, 10, N'0.3')
+INSERT [dbo].[ProductWorkshop] ([Id_prodwork], [Id_product], [Id_workshop], [TimeMake]) VALUES (9, 3, 10, N'0.5')
+INSERT [dbo].[ProductWorkshop] ([Id_prodwork], [Id_product], [Id_workshop], [TimeMake]) VALUES (10, 5, 10, N'0.3')
+INSERT [dbo].[ProductWorkshop] ([Id_prodwork], [Id_product], [Id_workshop], [TimeMake]) VALUES (11, 10, 10, N'0.5')
+INSERT [dbo].[ProductWorkshop] ([Id_prodwork], [Id_product], [Id_workshop], [TimeMake]) VALUES (12, 14, 10, N'0.5')
+INSERT [dbo].[ProductWorkshop] ([Id_prodwork], [Id_product], [Id_workshop], [TimeMake]) VALUES (13, 20, 10, N'1')
+INSERT [dbo].[ProductWorkshop] ([Id_prodwork], [Id_product], [Id_workshop], [TimeMake]) VALUES (14, 1, 4, N'0.5')
+INSERT [dbo].[ProductWorkshop] ([Id_prodwork], [Id_product], [Id_workshop], [TimeMake]) VALUES (15, 2, 4, N'0.3')
+INSERT [dbo].[ProductWorkshop] ([Id_prodwork], [Id_product], [Id_workshop], [TimeMake]) VALUES (16, 3, 4, N'0.5')
+INSERT [dbo].[ProductWorkshop] ([Id_prodwork], [Id_product], [Id_workshop], [TimeMake]) VALUES (17, 4, 4, N'0.5')
+INSERT [dbo].[ProductWorkshop] ([Id_prodwork], [Id_product], [Id_workshop], [TimeMake]) VALUES (18, 5, 4, N'0.5')
+INSERT [dbo].[ProductWorkshop] ([Id_prodwork], [Id_product], [Id_workshop], [TimeMake]) VALUES (19, 6, 4, N'0.5')
+INSERT [dbo].[ProductWorkshop] ([Id_prodwork], [Id_product], [Id_workshop], [TimeMake]) VALUES (20, 7, 4, N'0.5')
+INSERT [dbo].[ProductWorkshop] ([Id_prodwork], [Id_product], [Id_workshop], [TimeMake]) VALUES (21, 8, 4, N'0.5')
+INSERT [dbo].[ProductWorkshop] ([Id_prodwork], [Id_product], [Id_workshop], [TimeMake]) VALUES (22, 9, 4, N'0.3')
+INSERT [dbo].[ProductWorkshop] ([Id_prodwork], [Id_product], [Id_workshop], [TimeMake]) VALUES (23, 10, 4, N'0.6')
+INSERT [dbo].[ProductWorkshop] ([Id_prodwork], [Id_product], [Id_workshop], [TimeMake]) VALUES (24, 11, 4, N'1')
+INSERT [dbo].[ProductWorkshop] ([Id_prodwork], [Id_product], [Id_workshop], [TimeMake]) VALUES (25, 12, 4, N'0.8')
+INSERT [dbo].[ProductWorkshop] ([Id_prodwork], [Id_product], [Id_workshop], [TimeMake]) VALUES (26, 13, 4, N'2')
+INSERT [dbo].[ProductWorkshop] ([Id_prodwork], [Id_product], [Id_workshop], [TimeMake]) VALUES (27, 14, 4, N'0.5')
+INSERT [dbo].[ProductWorkshop] ([Id_prodwork], [Id_product], [Id_workshop], [TimeMake]) VALUES (28, 15, 4, N'0.3')
+INSERT [dbo].[ProductWorkshop] ([Id_prodwork], [Id_product], [Id_workshop], [TimeMake]) VALUES (29, 16, 4, N'1.5')
+INSERT [dbo].[ProductWorkshop] ([Id_prodwork], [Id_product], [Id_workshop], [TimeMake]) VALUES (30, 17, 4, N'1')
+INSERT [dbo].[ProductWorkshop] ([Id_prodwork], [Id_product], [Id_workshop], [TimeMake]) VALUES (31, 18, 4, N'0.5')
+INSERT [dbo].[ProductWorkshop] ([Id_prodwork], [Id_product], [Id_workshop], [TimeMake]) VALUES (32, 19, 4, N'0.4')
+INSERT [dbo].[ProductWorkshop] ([Id_prodwork], [Id_product], [Id_workshop], [TimeMake]) VALUES (33, 20, 4, N'0.5')
+INSERT [dbo].[ProductWorkshop] ([Id_prodwork], [Id_product], [Id_workshop], [TimeMake]) VALUES (34, 1, 6, N'0.3')
+INSERT [dbo].[ProductWorkshop] ([Id_prodwork], [Id_product], [Id_workshop], [TimeMake]) VALUES (35, 2, 6, N'0.4')
+INSERT [dbo].[ProductWorkshop] ([Id_prodwork], [Id_product], [Id_workshop], [TimeMake]) VALUES (36, 5, 6, N'0.5')
+INSERT [dbo].[ProductWorkshop] ([Id_prodwork], [Id_product], [Id_workshop], [TimeMake]) VALUES (37, 6, 6, N'0.5')
+INSERT [dbo].[ProductWorkshop] ([Id_prodwork], [Id_product], [Id_workshop], [TimeMake]) VALUES (38, 7, 6, N'1')
+INSERT [dbo].[ProductWorkshop] ([Id_prodwork], [Id_product], [Id_workshop], [TimeMake]) VALUES (39, 8, 6, N'0.5')
+INSERT [dbo].[ProductWorkshop] ([Id_prodwork], [Id_product], [Id_workshop], [TimeMake]) VALUES (40, 9, 6, N'0.5')
+INSERT [dbo].[ProductWorkshop] ([Id_prodwork], [Id_product], [Id_workshop], [TimeMake]) VALUES (41, 10, 6, N'0.4')
+INSERT [dbo].[ProductWorkshop] ([Id_prodwork], [Id_product], [Id_workshop], [TimeMake]) VALUES (42, 13, 6, N'1.5')
+INSERT [dbo].[ProductWorkshop] ([Id_prodwork], [Id_product], [Id_workshop], [TimeMake]) VALUES (43, 15, 6, N'1')
+INSERT [dbo].[ProductWorkshop] ([Id_prodwork], [Id_product], [Id_workshop], [TimeMake]) VALUES (44, 17, 6, N'2.5')
+INSERT [dbo].[ProductWorkshop] ([Id_prodwork], [Id_product], [Id_workshop], [TimeMake]) VALUES (45, 18, 6, N'1')
+INSERT [dbo].[ProductWorkshop] ([Id_prodwork], [Id_product], [Id_workshop], [TimeMake]) VALUES (46, 19, 6, N'0.4')
+INSERT [dbo].[ProductWorkshop] ([Id_prodwork], [Id_product], [Id_workshop], [TimeMake]) VALUES (47, 20, 6, N'0.5')
+INSERT [dbo].[ProductWorkshop] ([Id_prodwork], [Id_product], [Id_workshop], [TimeMake]) VALUES (48, 1, 1, N'1')
+INSERT [dbo].[ProductWorkshop] ([Id_prodwork], [Id_product], [Id_workshop], [TimeMake]) VALUES (49, 2, 1, N'1')
+INSERT [dbo].[ProductWorkshop] ([Id_prodwork], [Id_product], [Id_workshop], [TimeMake]) VALUES (50, 5, 1, N'1.5')
+INSERT [dbo].[ProductWorkshop] ([Id_prodwork], [Id_product], [Id_workshop], [TimeMake]) VALUES (51, 8, 1, N'0.5')
+INSERT [dbo].[ProductWorkshop] ([Id_prodwork], [Id_product], [Id_workshop], [TimeMake]) VALUES (52, 14, 1, N'2')
+INSERT [dbo].[ProductWorkshop] ([Id_prodwork], [Id_product], [Id_workshop], [TimeMake]) VALUES (53, 15, 1, N'1')
+INSERT [dbo].[ProductWorkshop] ([Id_prodwork], [Id_product], [Id_workshop], [TimeMake]) VALUES (54, 20, 1, N'1')
+INSERT [dbo].[ProductWorkshop] ([Id_prodwork], [Id_product], [Id_workshop], [TimeMake]) VALUES (55, 1, 3, N'1')
+INSERT [dbo].[ProductWorkshop] ([Id_prodwork], [Id_product], [Id_workshop], [TimeMake]) VALUES (56, 2, 3, N'1')
+INSERT [dbo].[ProductWorkshop] ([Id_prodwork], [Id_product], [Id_workshop], [TimeMake]) VALUES (57, 3, 3, N'1')
+INSERT [dbo].[ProductWorkshop] ([Id_prodwork], [Id_product], [Id_workshop], [TimeMake]) VALUES (58, 4, 3, N'1')
+INSERT [dbo].[ProductWorkshop] ([Id_prodwork], [Id_product], [Id_workshop], [TimeMake]) VALUES (59, 5, 3, N'1')
+INSERT [dbo].[ProductWorkshop] ([Id_prodwork], [Id_product], [Id_workshop], [TimeMake]) VALUES (60, 6, 3, N'1')
+INSERT [dbo].[ProductWorkshop] ([Id_prodwork], [Id_product], [Id_workshop], [TimeMake]) VALUES (61, 7, 3, N'1')
+INSERT [dbo].[ProductWorkshop] ([Id_prodwork], [Id_product], [Id_workshop], [TimeMake]) VALUES (62, 8, 3, N'0.5')
+INSERT [dbo].[ProductWorkshop] ([Id_prodwork], [Id_product], [Id_workshop], [TimeMake]) VALUES (63, 9, 3, N'0.7')
+INSERT [dbo].[ProductWorkshop] ([Id_prodwork], [Id_product], [Id_workshop], [TimeMake]) VALUES (64, 10, 3, N'1')
+INSERT [dbo].[ProductWorkshop] ([Id_prodwork], [Id_product], [Id_workshop], [TimeMake]) VALUES (65, 11, 3, N'1')
+INSERT [dbo].[ProductWorkshop] ([Id_prodwork], [Id_product], [Id_workshop], [TimeMake]) VALUES (66, 12, 3, N'1.1')
+INSERT [dbo].[ProductWorkshop] ([Id_prodwork], [Id_product], [Id_workshop], [TimeMake]) VALUES (67, 13, 3, N'2')
+INSERT [dbo].[ProductWorkshop] ([Id_prodwork], [Id_product], [Id_workshop], [TimeMake]) VALUES (68, 14, 3, N'1')
+INSERT [dbo].[ProductWorkshop] ([Id_prodwork], [Id_product], [Id_workshop], [TimeMake]) VALUES (69, 15, 3, N'1')
+INSERT [dbo].[ProductWorkshop] ([Id_prodwork], [Id_product], [Id_workshop], [TimeMake]) VALUES (70, 16, 3, N'1')
+INSERT [dbo].[ProductWorkshop] ([Id_prodwork], [Id_product], [Id_workshop], [TimeMake]) VALUES (71, 17, 3, N'1')
+INSERT [dbo].[ProductWorkshop] ([Id_prodwork], [Id_product], [Id_workshop], [TimeMake]) VALUES (72, 18, 3, N'1')
+INSERT [dbo].[ProductWorkshop] ([Id_prodwork], [Id_product], [Id_workshop], [TimeMake]) VALUES (73, 19, 3, N'1')
+INSERT [dbo].[ProductWorkshop] ([Id_prodwork], [Id_product], [Id_workshop], [TimeMake]) VALUES (74, 20, 3, N'0.6')
+INSERT [dbo].[ProductWorkshop] ([Id_prodwork], [Id_product], [Id_workshop], [TimeMake]) VALUES (75, 1, 2, N'0.4')
+INSERT [dbo].[ProductWorkshop] ([Id_prodwork], [Id_product], [Id_workshop], [TimeMake]) VALUES (76, 2, 2, N'1')
+INSERT [dbo].[ProductWorkshop] ([Id_prodwork], [Id_product], [Id_workshop], [TimeMake]) VALUES (77, 5, 2, N'0.5')
+INSERT [dbo].[ProductWorkshop] ([Id_prodwork], [Id_product], [Id_workshop], [TimeMake]) VALUES (78, 8, 2, N'0.5')
+INSERT [dbo].[ProductWorkshop] ([Id_prodwork], [Id_product], [Id_workshop], [TimeMake]) VALUES (79, 14, 2, N'1')
+INSERT [dbo].[ProductWorkshop] ([Id_prodwork], [Id_product], [Id_workshop], [TimeMake]) VALUES (80, 15, 2, N'0.7')
+INSERT [dbo].[ProductWorkshop] ([Id_prodwork], [Id_product], [Id_workshop], [TimeMake]) VALUES (81, 20, 2, N'0.4')
+INSERT [dbo].[ProductWorkshop] ([Id_prodwork], [Id_product], [Id_workshop], [TimeMake]) VALUES (82, 2, 11, N'1')
+INSERT [dbo].[ProductWorkshop] ([Id_prodwork], [Id_product], [Id_workshop], [TimeMake]) VALUES (83, 3, 11, N'1')
+INSERT [dbo].[ProductWorkshop] ([Id_prodwork], [Id_product], [Id_workshop], [TimeMake]) VALUES (84, 5, 11, N'0.5')
+INSERT [dbo].[ProductWorkshop] ([Id_prodwork], [Id_product], [Id_workshop], [TimeMake]) VALUES (85, 6, 11, N'0.5')
+INSERT [dbo].[ProductWorkshop] ([Id_prodwork], [Id_product], [Id_workshop], [TimeMake]) VALUES (86, 7, 11, N'0.3')
+INSERT [dbo].[ProductWorkshop] ([Id_prodwork], [Id_product], [Id_workshop], [TimeMake]) VALUES (87, 12, 11, N'0.8')
+INSERT [dbo].[ProductWorkshop] ([Id_prodwork], [Id_product], [Id_workshop], [TimeMake]) VALUES (88, 13, 11, N'0.3')
+INSERT [dbo].[ProductWorkshop] ([Id_prodwork], [Id_product], [Id_workshop], [TimeMake]) VALUES (89, 14, 11, N'1.5')
+INSERT [dbo].[ProductWorkshop] ([Id_prodwork], [Id_product], [Id_workshop], [TimeMake]) VALUES (90, 15, 11, N'0.3')
+INSERT [dbo].[ProductWorkshop] ([Id_prodwork], [Id_product], [Id_workshop], [TimeMake]) VALUES (91, 16, 11, N'2')
+INSERT [dbo].[ProductWorkshop] ([Id_prodwork], [Id_product], [Id_workshop], [TimeMake]) VALUES (92, 18, 11, N'0.3')
+INSERT [dbo].[ProductWorkshop] ([Id_prodwork], [Id_product], [Id_workshop], [TimeMake]) VALUES (93, 20, 11, N'1')
+INSERT [dbo].[ProductWorkshop] ([Id_prodwork], [Id_product], [Id_workshop], [TimeMake]) VALUES (94, 1, 7, N'1.5')
+INSERT [dbo].[ProductWorkshop] ([Id_prodwork], [Id_product], [Id_workshop], [TimeMake]) VALUES (95, 2, 7, N'1')
+INSERT [dbo].[ProductWorkshop] ([Id_prodwork], [Id_product], [Id_workshop], [TimeMake]) VALUES (96, 5, 7, N'1')
+INSERT [dbo].[ProductWorkshop] ([Id_prodwork], [Id_product], [Id_workshop], [TimeMake]) VALUES (97, 7, 7, N'0.5')
+INSERT [dbo].[ProductWorkshop] ([Id_prodwork], [Id_product], [Id_workshop], [TimeMake]) VALUES (98, 8, 7, N'0.5')
+INSERT [dbo].[ProductWorkshop] ([Id_prodwork], [Id_product], [Id_workshop], [TimeMake]) VALUES (99, 9, 7, N'1')
+GO
+INSERT [dbo].[ProductWorkshop] ([Id_prodwork], [Id_product], [Id_workshop], [TimeMake]) VALUES (100, 15, 7, N'0.5')
+INSERT [dbo].[ProductWorkshop] ([Id_prodwork], [Id_product], [Id_workshop], [TimeMake]) VALUES (101, 16, 7, N'1')
+INSERT [dbo].[ProductWorkshop] ([Id_prodwork], [Id_product], [Id_workshop], [TimeMake]) VALUES (102, 17, 7, N'3')
+INSERT [dbo].[ProductWorkshop] ([Id_prodwork], [Id_product], [Id_workshop], [TimeMake]) VALUES (103, 18, 7, N'2')
+INSERT [dbo].[ProductWorkshop] ([Id_prodwork], [Id_product], [Id_workshop], [TimeMake]) VALUES (104, 19, 7, N'2')
+INSERT [dbo].[ProductWorkshop] ([Id_prodwork], [Id_product], [Id_workshop], [TimeMake]) VALUES (105, 1, 5, N'2')
+INSERT [dbo].[ProductWorkshop] ([Id_prodwork], [Id_product], [Id_workshop], [TimeMake]) VALUES (106, 2, 5, N'2')
+INSERT [dbo].[ProductWorkshop] ([Id_prodwork], [Id_product], [Id_workshop], [TimeMake]) VALUES (107, 5, 5, N'2')
+INSERT [dbo].[ProductWorkshop] ([Id_prodwork], [Id_product], [Id_workshop], [TimeMake]) VALUES (108, 6, 5, N'2')
+INSERT [dbo].[ProductWorkshop] ([Id_prodwork], [Id_product], [Id_workshop], [TimeMake]) VALUES (109, 7, 5, N'2')
+INSERT [dbo].[ProductWorkshop] ([Id_prodwork], [Id_product], [Id_workshop], [TimeMake]) VALUES (110, 15, 5, N'2')
+INSERT [dbo].[ProductWorkshop] ([Id_prodwork], [Id_product], [Id_workshop], [TimeMake]) VALUES (111, 18, 5, N'2')
+INSERT [dbo].[ProductWorkshop] ([Id_prodwork], [Id_product], [Id_workshop], [TimeMake]) VALUES (112, 19, 5, N'2')
+INSERT [dbo].[ProductWorkshop] ([Id_prodwork], [Id_product], [Id_workshop], [TimeMake]) VALUES (113, 1, 12, N'0.3')
+INSERT [dbo].[ProductWorkshop] ([Id_prodwork], [Id_product], [Id_workshop], [TimeMake]) VALUES (114, 4, 12, N'0.5')
+INSERT [dbo].[ProductWorkshop] ([Id_prodwork], [Id_product], [Id_workshop], [TimeMake]) VALUES (115, 5, 12, N'0.2')
+INSERT [dbo].[ProductWorkshop] ([Id_prodwork], [Id_product], [Id_workshop], [TimeMake]) VALUES (116, 6, 12, N'0.3')
+INSERT [dbo].[ProductWorkshop] ([Id_prodwork], [Id_product], [Id_workshop], [TimeMake]) VALUES (117, 7, 12, N'0.2')
+INSERT [dbo].[ProductWorkshop] ([Id_prodwork], [Id_product], [Id_workshop], [TimeMake]) VALUES (118, 8, 12, N'0.3')
+INSERT [dbo].[ProductWorkshop] ([Id_prodwork], [Id_product], [Id_workshop], [TimeMake]) VALUES (119, 9, 12, N'0.5')
+INSERT [dbo].[ProductWorkshop] ([Id_prodwork], [Id_product], [Id_workshop], [TimeMake]) VALUES (120, 10, 12, N'0.5')
+INSERT [dbo].[ProductWorkshop] ([Id_prodwork], [Id_product], [Id_workshop], [TimeMake]) VALUES (121, 11, 12, N'0.5')
+INSERT [dbo].[ProductWorkshop] ([Id_prodwork], [Id_product], [Id_workshop], [TimeMake]) VALUES (122, 12, 12, N'0.3')
+INSERT [dbo].[ProductWorkshop] ([Id_prodwork], [Id_product], [Id_workshop], [TimeMake]) VALUES (123, 13, 12, N'0.2')
+INSERT [dbo].[ProductWorkshop] ([Id_prodwork], [Id_product], [Id_workshop], [TimeMake]) VALUES (124, 14, 12, N'0.5')
+INSERT [dbo].[ProductWorkshop] ([Id_prodwork], [Id_product], [Id_workshop], [TimeMake]) VALUES (125, 15, 12, N'0.2')
+INSERT [dbo].[ProductWorkshop] ([Id_prodwork], [Id_product], [Id_workshop], [TimeMake]) VALUES (126, 16, 12, N'0.5')
+INSERT [dbo].[ProductWorkshop] ([Id_prodwork], [Id_product], [Id_workshop], [TimeMake]) VALUES (127, 17, 12, N'0.5')
+INSERT [dbo].[ProductWorkshop] ([Id_prodwork], [Id_product], [Id_workshop], [TimeMake]) VALUES (128, 18, 12, N'0.2')
+INSERT [dbo].[ProductWorkshop] ([Id_prodwork], [Id_product], [Id_workshop], [TimeMake]) VALUES (129, 19, 12, N'0.2')
+INSERT [dbo].[ProductWorkshop] ([Id_prodwork], [Id_product], [Id_workshop], [TimeMake]) VALUES (130, 20, 12, N'0.3')
+SET IDENTITY_INSERT [dbo].[ProductWorkshop] OFF
+GO
+SET IDENTITY_INSERT [dbo].[Request] ON 
+
+INSERT [dbo].[Request] ([Id_request], [Id_partner], [Manager], [RequestDate], [Id_status], [TotalAmountReq]) VALUES (1, 1, 2, CAST(N'2026-02-15T10:30:00.000' AS DateTime), 5, CAST(487414.00 AS Decimal(10, 2)))
+INSERT [dbo].[Request] ([Id_request], [Id_partner], [Manager], [RequestDate], [Id_status], [TotalAmountReq]) VALUES (2, 2, 3, CAST(N'2026-02-20T14:15:00.000' AS DateTime), 5, CAST(216907.00 AS Decimal(10, 2)))
+INSERT [dbo].[Request] ([Id_request], [Id_partner], [Manager], [RequestDate], [Id_status], [TotalAmountReq]) VALUES (3, 3, 2, CAST(N'2026-02-25T09:45:00.000' AS DateTime), 5, CAST(120345.00 AS Decimal(10, 2)))
+INSERT [dbo].[Request] ([Id_request], [Id_partner], [Manager], [RequestDate], [Id_status], [TotalAmountReq]) VALUES (4, 4, 4, CAST(N'2026-03-01T11:00:00.000' AS DateTime), 3, CAST(156700.00 AS Decimal(10, 2)))
+INSERT [dbo].[Request] ([Id_request], [Id_partner], [Manager], [RequestDate], [Id_status], [TotalAmountReq]) VALUES (5, 5, 3, CAST(N'2026-03-05T16:20:00.000' AS DateTime), 2, CAST(85900.00 AS Decimal(10, 2)))
+INSERT [dbo].[Request] ([Id_request], [Id_partner], [Manager], [RequestDate], [Id_status], [TotalAmountReq]) VALUES (6, 6, 2, CAST(N'2026-03-08T13:30:00.000' AS DateTime), 1, CAST(25990.00 AS Decimal(10, 2)))
+INSERT [dbo].[Request] ([Id_request], [Id_partner], [Manager], [RequestDate], [Id_status], [TotalAmountReq]) VALUES (7, 7, 4, CAST(N'2026-03-10T10:15:00.000' AS DateTime), 4, CAST(192356.00 AS Decimal(10, 2)))
+INSERT [dbo].[Request] ([Id_request], [Id_partner], [Manager], [RequestDate], [Id_status], [TotalAmountReq]) VALUES (8, 8, 3, CAST(N'2026-03-12T12:00:00.000' AS DateTime), 2, CAST(123500.00 AS Decimal(10, 2)))
+INSERT [dbo].[Request] ([Id_request], [Id_partner], [Manager], [RequestDate], [Id_status], [TotalAmountReq]) VALUES (9, 9, 2, CAST(N'2026-03-14T15:45:00.000' AS DateTime), 1, CAST(46750.00 AS Decimal(10, 2)))
+INSERT [dbo].[Request] ([Id_request], [Id_partner], [Manager], [RequestDate], [Id_status], [TotalAmountReq]) VALUES (10, 10, 4, CAST(N'2026-03-16T09:30:00.000' AS DateTime), 3, CAST(131560.00 AS Decimal(10, 2)))
+SET IDENTITY_INSERT [dbo].[Request] OFF
+GO
+SET IDENTITY_INSERT [dbo].[RequestDetails] ON 
+
+INSERT [dbo].[RequestDetails] ([Id_detailsreq], [Id_request], [Id_product], [Quantity]) VALUES (1, 1, 1, 1)
+INSERT [dbo].[RequestDetails] ([Id_detailsreq], [Id_request], [Id_product], [Quantity]) VALUES (2, 1, 3, 2)
+INSERT [dbo].[RequestDetails] ([Id_detailsreq], [Id_request], [Id_product], [Quantity]) VALUES (3, 1, 6, 1)
+INSERT [dbo].[RequestDetails] ([Id_detailsreq], [Id_request], [Id_product], [Quantity]) VALUES (4, 2, 2, 1)
+INSERT [dbo].[RequestDetails] ([Id_detailsreq], [Id_request], [Id_product], [Quantity]) VALUES (5, 3, 8, 1)
+INSERT [dbo].[RequestDetails] ([Id_detailsreq], [Id_request], [Id_product], [Quantity]) VALUES (6, 4, 5, 1)
+INSERT [dbo].[RequestDetails] ([Id_detailsreq], [Id_request], [Id_product], [Quantity]) VALUES (7, 4, 10, 1)
+INSERT [dbo].[RequestDetails] ([Id_detailsreq], [Id_request], [Id_product], [Quantity]) VALUES (8, 5, 6, 1)
+INSERT [dbo].[RequestDetails] ([Id_detailsreq], [Id_request], [Id_product], [Quantity]) VALUES (9, 6, 9, 1)
+INSERT [dbo].[RequestDetails] ([Id_detailsreq], [Id_request], [Id_product], [Quantity]) VALUES (10, 7, 14, 1)
+INSERT [dbo].[RequestDetails] ([Id_detailsreq], [Id_request], [Id_product], [Quantity]) VALUES (11, 7, 18, 1)
+INSERT [dbo].[RequestDetails] ([Id_detailsreq], [Id_request], [Id_product], [Quantity]) VALUES (12, 8, 7, 1)
+INSERT [dbo].[RequestDetails] ([Id_detailsreq], [Id_request], [Id_product], [Quantity]) VALUES (13, 8, 15, 1)
+INSERT [dbo].[RequestDetails] ([Id_detailsreq], [Id_request], [Id_product], [Quantity]) VALUES (14, 9, 13, 1)
+INSERT [dbo].[RequestDetails] ([Id_detailsreq], [Id_request], [Id_product], [Quantity]) VALUES (15, 10, 14, 1)
+SET IDENTITY_INSERT [dbo].[RequestDetails] OFF
+GO
+SET IDENTITY_INSERT [dbo].[Role] ON 
+
+INSERT [dbo].[Role] ([Id_role], [NameRole]) VALUES (1, N'Admin')
+INSERT [dbo].[Role] ([Id_role], [NameRole]) VALUES (2, N'Manager')
+INSERT [dbo].[Role] ([Id_role], [NameRole]) VALUES (3, N'Production Worker')
+INSERT [dbo].[Role] ([Id_role], [NameRole]) VALUES (4, N'Accountant')
+SET IDENTITY_INSERT [dbo].[Role] OFF
+GO
+SET IDENTITY_INSERT [dbo].[SaleHistory] ON 
+
+INSERT [dbo].[SaleHistory] ([Id_sale], [Id_product], [Quantity], [Id_point], [Amount]) VALUES (1, 1, 2, 1, CAST(321014.00 AS Decimal(10, 2)))
+INSERT [dbo].[SaleHistory] ([Id_sale], [Id_product], [Quantity], [Id_point], [Amount]) VALUES (2, 2, 1, 3, CAST(216907.00 AS Decimal(10, 2)))
+INSERT [dbo].[SaleHistory] ([Id_sale], [Id_product], [Quantity], [Id_point], [Amount]) VALUES (3, 3, 3, 5, CAST(74910.00 AS Decimal(10, 2)))
+INSERT [dbo].[SaleHistory] ([Id_sale], [Id_product], [Quantity], [Id_point], [Amount]) VALUES (4, 4, 2, 3, CAST(36412.00 AS Decimal(10, 2)))
+INSERT [dbo].[SaleHistory] ([Id_sale], [Id_product], [Quantity], [Id_point], [Amount]) VALUES (5, 5, 1, 6, CAST(177509.00 AS Decimal(10, 2)))
+INSERT [dbo].[SaleHistory] ([Id_sale], [Id_product], [Quantity], [Id_point], [Amount]) VALUES (6, 6, 2, 8, CAST(171800.00 AS Decimal(10, 2)))
+INSERT [dbo].[SaleHistory] ([Id_sale], [Id_product], [Quantity], [Id_point], [Amount]) VALUES (7, 7, 1, 5, CAST(75900.00 AS Decimal(10, 2)))
+INSERT [dbo].[SaleHistory] ([Id_sale], [Id_product], [Quantity], [Id_point], [Amount]) VALUES (8, 8, 1, 2, CAST(120345.00 AS Decimal(10, 2)))
+INSERT [dbo].[SaleHistory] ([Id_sale], [Id_product], [Quantity], [Id_point], [Amount]) VALUES (9, 9, 4, 9, CAST(103960.00 AS Decimal(10, 2)))
+INSERT [dbo].[SaleHistory] ([Id_sale], [Id_product], [Quantity], [Id_point], [Amount]) VALUES (10, 10, 1, 4, CAST(69500.00 AS Decimal(10, 2)))
+INSERT [dbo].[SaleHistory] ([Id_sale], [Id_product], [Quantity], [Id_point], [Amount]) VALUES (11, 11, 2, 1, CAST(111200.00 AS Decimal(10, 2)))
+INSERT [dbo].[SaleHistory] ([Id_sale], [Id_product], [Quantity], [Id_point], [Amount]) VALUES (12, 12, 3, 7, CAST(113700.00 AS Decimal(10, 2)))
+INSERT [dbo].[SaleHistory] ([Id_sale], [Id_product], [Quantity], [Id_point], [Amount]) VALUES (13, 13, 1, 10, CAST(46750.00 AS Decimal(10, 2)))
+INSERT [dbo].[SaleHistory] ([Id_sale], [Id_product], [Quantity], [Id_point], [Amount]) VALUES (14, 14, 1, 6, CAST(131560.00 AS Decimal(10, 2)))
+INSERT [dbo].[SaleHistory] ([Id_sale], [Id_product], [Quantity], [Id_point], [Amount]) VALUES (15, 15, 2, 8, CAST(77400.00 AS Decimal(10, 2)))
+INSERT [dbo].[SaleHistory] ([Id_sale], [Id_product], [Quantity], [Id_point], [Amount]) VALUES (16, 16, 1, 3, CAST(160151.00 AS Decimal(10, 2)))
+INSERT [dbo].[SaleHistory] ([Id_sale], [Id_product], [Quantity], [Id_point], [Amount]) VALUES (17, 17, 3, 4, CAST(121500.00 AS Decimal(10, 2)))
+INSERT [dbo].[SaleHistory] ([Id_sale], [Id_product], [Quantity], [Id_point], [Amount]) VALUES (18, 18, 1, 9, CAST(61235.00 AS Decimal(10, 2)))
+INSERT [dbo].[SaleHistory] ([Id_sale], [Id_product], [Quantity], [Id_point], [Amount]) VALUES (19, 19, 2, 2, CAST(82400.00 AS Decimal(10, 2)))
+INSERT [dbo].[SaleHistory] ([Id_sale], [Id_product], [Quantity], [Id_point], [Amount]) VALUES (20, 20, 5, 1, CAST(61750.00 AS Decimal(10, 2)))
+SET IDENTITY_INSERT [dbo].[SaleHistory] OFF
+GO
+SET IDENTITY_INSERT [dbo].[SalePoint] ON 
+
+INSERT [dbo].[SalePoint] ([Id_point], [NamePoint], [AdressPoint], [Id_partner]) VALUES (1, N'Мебель-Стиль Тверская', N'г. Москва, ул. Тверская, д. 15', 1)
+INSERT [dbo].[SalePoint] ([Id_point], [NamePoint], [AdressPoint], [Id_partner]) VALUES (2, N'Мебель-Стиль Ленинский', N'г. Москва, Ленинский пр-т, д. 78', 1)
+INSERT [dbo].[SalePoint] ([Id_point], [NamePoint], [AdressPoint], [Id_partner]) VALUES (3, N'Дом Мебели Невский', N'г. Санкт-Петербург, Невский пр., д. 50', 2)
+INSERT [dbo].[SalePoint] ([Id_point], [NamePoint], [AdressPoint], [Id_partner]) VALUES (4, N'Дом Мебели Московский', N'г. Санкт-Петербург, Московский пр., д. 120', 2)
+INSERT [dbo].[SalePoint] ([Id_point], [NamePoint], [AdressPoint], [Id_partner]) VALUES (5, N'Мебель-Онлайн Шоурум', N'г. Екатеринбург, ул. Ленина, д. 23', 3)
+INSERT [dbo].[SalePoint] ([Id_point], [NamePoint], [AdressPoint], [Id_partner]) VALUES (6, N'Интерьер-Люкс Казань', N'г. Казань, ул. Баумана, д. 10', 4)
+INSERT [dbo].[SalePoint] ([Id_point], [NamePoint], [AdressPoint], [Id_partner]) VALUES (7, N'СтройМебель Новосибирск', N'г. Новосибирск, пр. Красный, д. 88', 5)
+INSERT [dbo].[SalePoint] ([Id_point], [NamePoint], [AdressPoint], [Id_partner]) VALUES (8, N'Мебель-Сити Нижний', N'г. Нижний Новгород, ул. Большая Покровская, д. 45', 6)
+INSERT [dbo].[SalePoint] ([Id_point], [NamePoint], [AdressPoint], [Id_partner]) VALUES (9, N'Фабрика Мебели Ростов', N'г. Ростов-на-Дону, пр. Буденновский, д. 67', 7)
+INSERT [dbo].[SalePoint] ([Id_point], [NamePoint], [AdressPoint], [Id_partner]) VALUES (10, N'Мебель-Экспресс Самара', N'г. Самара, ул. Куйбышева, д. 34', 8)
+SET IDENTITY_INSERT [dbo].[SalePoint] OFF
+GO
+SET IDENTITY_INSERT [dbo].[SizeUpakovka] ON 
+
+INSERT [dbo].[SizeUpakovka] ([Id_size], [Width], [Height], [Length]) VALUES (1, N'0.5', N'0.3', N'0.4')
+INSERT [dbo].[SizeUpakovka] ([Id_size], [Width], [Height], [Length]) VALUES (2, N'0.8', N'0.5', N'0.6')
+INSERT [dbo].[SizeUpakovka] ([Id_size], [Width], [Height], [Length]) VALUES (3, N'1.0', N'0.6', N'0.8')
+INSERT [dbo].[SizeUpakovka] ([Id_size], [Width], [Height], [Length]) VALUES (4, N'1.2', N'0.7', N'0.9')
+INSERT [dbo].[SizeUpakovka] ([Id_size], [Width], [Height], [Length]) VALUES (5, N'1.5', N'0.8', N'1.0')
+SET IDENTITY_INSERT [dbo].[SizeUpakovka] OFF
+GO
+SET IDENTITY_INSERT [dbo].[Status] ON 
+
+INSERT [dbo].[Status] ([Id_status], [NameStatus]) VALUES (1, N'New')
+INSERT [dbo].[Status] ([Id_status], [NameStatus]) VALUES (2, N'Processing')
+INSERT [dbo].[Status] ([Id_status], [NameStatus]) VALUES (3, N'Confirmed')
+INSERT [dbo].[Status] ([Id_status], [NameStatus]) VALUES (4, N'In Production')
+INSERT [dbo].[Status] ([Id_status], [NameStatus]) VALUES (5, N'Completed')
+INSERT [dbo].[Status] ([Id_status], [NameStatus]) VALUES (6, N'Cancelled')
+SET IDENTITY_INSERT [dbo].[Status] OFF
+GO
+SET IDENTITY_INSERT [dbo].[TypeMaterial] ON 
+
+INSERT [dbo].[TypeMaterial] ([Id_type_material], [Name_material], [LostProcent]) VALUES (1, N'Мебельный щит из массива дерева', CAST(0.01 AS Decimal(5, 2)))
+INSERT [dbo].[TypeMaterial] ([Id_type_material], [Name_material], [LostProcent]) VALUES (2, N'Ламинированное ДСП', CAST(0.01 AS Decimal(5, 2)))
+INSERT [dbo].[TypeMaterial] ([Id_type_material], [Name_material], [LostProcent]) VALUES (3, N'Фанера', CAST(0.01 AS Decimal(5, 2)))
+INSERT [dbo].[TypeMaterial] ([Id_type_material], [Name_material], [LostProcent]) VALUES (4, N'МДФ', CAST(0.00 AS Decimal(5, 2)))
+SET IDENTITY_INSERT [dbo].[TypeMaterial] OFF
+GO
+SET IDENTITY_INSERT [dbo].[TypeOfBusiness] ON 
+
+INSERT [dbo].[TypeOfBusiness] ([Id_type], [NameBusiness]) VALUES (1, N'Retail Store')
+INSERT [dbo].[TypeOfBusiness] ([Id_type], [NameBusiness]) VALUES (2, N'Furniture Showroom')
+INSERT [dbo].[TypeOfBusiness] ([Id_type], [NameBusiness]) VALUES (3, N'Online Store')
+INSERT [dbo].[TypeOfBusiness] ([Id_type], [NameBusiness]) VALUES (4, N'Construction Company')
+INSERT [dbo].[TypeOfBusiness] ([Id_type], [NameBusiness]) VALUES (5, N'Interior Design Studio')
+SET IDENTITY_INSERT [dbo].[TypeOfBusiness] OFF
+GO
+SET IDENTITY_INSERT [dbo].[TypeWorkshop] ON 
+
+INSERT [dbo].[TypeWorkshop] ([Id_type_workshop], [NameTypeWorkshop]) VALUES (1, N'Проектирование')
+INSERT [dbo].[TypeWorkshop] ([Id_type_workshop], [NameTypeWorkshop]) VALUES (2, N'Обработка')
+INSERT [dbo].[TypeWorkshop] ([Id_type_workshop], [NameTypeWorkshop]) VALUES (3, N'Сушка')
+INSERT [dbo].[TypeWorkshop] ([Id_type_workshop], [NameTypeWorkshop]) VALUES (4, N'Сборка')
+SET IDENTITY_INSERT [dbo].[TypeWorkshop] OFF
+GO
+SET IDENTITY_INSERT [dbo].[Workshop] ON 
+
+INSERT [dbo].[Workshop] ([Id_workshop], [NameWorkshop], [CountPeople], [Id_type], [Id_employee]) VALUES (1, N'Проектный', 4, 1, 5)
+INSERT [dbo].[Workshop] ([Id_workshop], [NameWorkshop], [CountPeople], [Id_type], [Id_employee]) VALUES (2, N'Расчетный', 5, 1, 5)
+INSERT [dbo].[Workshop] ([Id_workshop], [NameWorkshop], [CountPeople], [Id_type], [Id_employee]) VALUES (3, N'Раскроя', 5, 2, 5)
+INSERT [dbo].[Workshop] ([Id_workshop], [NameWorkshop], [CountPeople], [Id_type], [Id_employee]) VALUES (4, N'Обработки', 6, 2, 6)
+INSERT [dbo].[Workshop] ([Id_workshop], [NameWorkshop], [CountPeople], [Id_type], [Id_employee]) VALUES (5, N'Сушильный', 3, 3, 6)
+INSERT [dbo].[Workshop] ([Id_workshop], [NameWorkshop], [CountPeople], [Id_type], [Id_employee]) VALUES (6, N'Покраски', 5, 2, 6)
+INSERT [dbo].[Workshop] ([Id_workshop], [NameWorkshop], [CountPeople], [Id_type], [Id_employee]) VALUES (7, N'Столярный', 7, 2, 7)
+INSERT [dbo].[Workshop] ([Id_workshop], [NameWorkshop], [CountPeople], [Id_type], [Id_employee]) VALUES (8, N'Изготовления изделий из искусственного камня и композитных материалов', 3, 2, 7)
+INSERT [dbo].[Workshop] ([Id_workshop], [NameWorkshop], [CountPeople], [Id_type], [Id_employee]) VALUES (9, N'Изготовления мягкой мебели', 5, 2, 8)
+INSERT [dbo].[Workshop] ([Id_workshop], [NameWorkshop], [CountPeople], [Id_type], [Id_employee]) VALUES (10, N'Монтажа стеклянных, зеркальных вставок и других изделий', 2, 4, 8)
+INSERT [dbo].[Workshop] ([Id_workshop], [NameWorkshop], [CountPeople], [Id_type], [Id_employee]) VALUES (11, N'Сборки', 6, 4, 8)
+INSERT [dbo].[Workshop] ([Id_workshop], [NameWorkshop], [CountPeople], [Id_type], [Id_employee]) VALUES (12, N'Упаковки', 4, 4, 8)
+SET IDENTITY_INSERT [dbo].[Workshop] OFF
+GO
+ALTER TABLE [dbo].[DiscountPartners]  WITH CHECK ADD  CONSTRAINT [FK_DiscountPartners_Partners] FOREIGN KEY([Id_partner])
+REFERENCES [dbo].[Partners] ([Id_partner])
+ON DELETE CASCADE
+GO
+ALTER TABLE [dbo].[DiscountPartners] CHECK CONSTRAINT [FK_DiscountPartners_Partners]
+GO
+ALTER TABLE [dbo].[Employee]  WITH CHECK ADD  CONSTRAINT [FK_Employee_FamilyStatus] FOREIGN KEY([Id_family])
+REFERENCES [dbo].[FamilyStatus] ([Id_status])
+ON DELETE SET NULL
+GO
+ALTER TABLE [dbo].[Employee] CHECK CONSTRAINT [FK_Employee_FamilyStatus]
+GO
+ALTER TABLE [dbo].[Employee]  WITH CHECK ADD  CONSTRAINT [FK_Employee_Health] FOREIGN KEY([Id_health])
+REFERENCES [dbo].[Health] ([Id_health])
+ON DELETE SET NULL
+GO
+ALTER TABLE [dbo].[Employee] CHECK CONSTRAINT [FK_Employee_Health]
+GO
+ALTER TABLE [dbo].[Employee]  WITH CHECK ADD  CONSTRAINT [FK_Employee_Role] FOREIGN KEY([Id_role])
+REFERENCES [dbo].[Role] ([Id_role])
+ON DELETE CASCADE
+GO
+ALTER TABLE [dbo].[Employee] CHECK CONSTRAINT [FK_Employee_Role]
+GO
+ALTER TABLE [dbo].[Logins]  WITH CHECK ADD  CONSTRAINT [FK_Logins_Employee] FOREIGN KEY([Id_user])
+REFERENCES [dbo].[Employee] ([Id_employee])
+ON DELETE CASCADE
+GO
+ALTER TABLE [dbo].[Logins] CHECK CONSTRAINT [FK_Logins_Employee]
+GO
+ALTER TABLE [dbo].[Partners]  WITH CHECK ADD  CONSTRAINT [FK_Partners_TypeOfBusiness] FOREIGN KEY([Id_type])
+REFERENCES [dbo].[TypeOfBusiness] ([Id_type])
+ON DELETE SET NULL
+GO
+ALTER TABLE [dbo].[Partners] CHECK CONSTRAINT [FK_Partners_TypeOfBusiness]
+GO
+ALTER TABLE [dbo].[Products]  WITH CHECK ADD  CONSTRAINT [FK_Products_ProductType] FOREIGN KEY([Id_type])
+REFERENCES [dbo].[ProductType] ([Id_prodtype])
+ON DELETE SET NULL
+GO
+ALTER TABLE [dbo].[Products] CHECK CONSTRAINT [FK_Products_ProductType]
+GO
+ALTER TABLE [dbo].[Products]  WITH CHECK ADD  CONSTRAINT [FK_Products_SizeUpakovka] FOREIGN KEY([Id_size])
+REFERENCES [dbo].[SizeUpakovka] ([Id_size])
+ON DELETE SET NULL
+GO
+ALTER TABLE [dbo].[Products] CHECK CONSTRAINT [FK_Products_SizeUpakovka]
+GO
+ALTER TABLE [dbo].[ProductsMaterial]  WITH CHECK ADD  CONSTRAINT [FK_ProductsMaterial_Products] FOREIGN KEY([Id_product])
+REFERENCES [dbo].[Products] ([Id_product])
+ON DELETE CASCADE
+GO
+ALTER TABLE [dbo].[ProductsMaterial] CHECK CONSTRAINT [FK_ProductsMaterial_Products]
+GO
+ALTER TABLE [dbo].[ProductsMaterial]  WITH CHECK ADD  CONSTRAINT [FK_ProductsMaterial_TypeMaterial] FOREIGN KEY([Id_material])
+REFERENCES [dbo].[TypeMaterial] ([Id_type_material])
+ON DELETE CASCADE
+GO
+ALTER TABLE [dbo].[ProductsMaterial] CHECK CONSTRAINT [FK_ProductsMaterial_TypeMaterial]
+GO
+ALTER TABLE [dbo].[ProductWorkshop]  WITH CHECK ADD  CONSTRAINT [FK_ProductWorkshop_Products] FOREIGN KEY([Id_product])
+REFERENCES [dbo].[Products] ([Id_product])
+ON DELETE CASCADE
+GO
+ALTER TABLE [dbo].[ProductWorkshop] CHECK CONSTRAINT [FK_ProductWorkshop_Products]
+GO
+ALTER TABLE [dbo].[ProductWorkshop]  WITH CHECK ADD  CONSTRAINT [FK_ProductWorkshop_Workshop] FOREIGN KEY([Id_workshop])
+REFERENCES [dbo].[Workshop] ([Id_workshop])
+ON DELETE SET NULL
+GO
+ALTER TABLE [dbo].[ProductWorkshop] CHECK CONSTRAINT [FK_ProductWorkshop_Workshop]
+GO
+ALTER TABLE [dbo].[Request]  WITH CHECK ADD  CONSTRAINT [FK_Request_Employee] FOREIGN KEY([Manager])
+REFERENCES [dbo].[Employee] ([Id_employee])
+ON DELETE SET NULL
+GO
+ALTER TABLE [dbo].[Request] CHECK CONSTRAINT [FK_Request_Employee]
+GO
+ALTER TABLE [dbo].[Request]  WITH CHECK ADD  CONSTRAINT [FK_Request_Partners] FOREIGN KEY([Id_partner])
+REFERENCES [dbo].[Partners] ([Id_partner])
+ON DELETE CASCADE
+GO
+ALTER TABLE [dbo].[Request] CHECK CONSTRAINT [FK_Request_Partners]
+GO
+ALTER TABLE [dbo].[Request]  WITH CHECK ADD  CONSTRAINT [FK_Request_Status] FOREIGN KEY([Id_status])
+REFERENCES [dbo].[Status] ([Id_status])
+ON DELETE SET NULL
+GO
+ALTER TABLE [dbo].[Request] CHECK CONSTRAINT [FK_Request_Status]
+GO
+ALTER TABLE [dbo].[RequestDetails]  WITH CHECK ADD  CONSTRAINT [FK_RequestDetails_Products] FOREIGN KEY([Id_product])
+REFERENCES [dbo].[Products] ([Id_product])
+ON DELETE CASCADE
+GO
+ALTER TABLE [dbo].[RequestDetails] CHECK CONSTRAINT [FK_RequestDetails_Products]
+GO
+ALTER TABLE [dbo].[RequestDetails]  WITH CHECK ADD  CONSTRAINT [FK_RequestDetails_Request] FOREIGN KEY([Id_request])
+REFERENCES [dbo].[Request] ([Id_request])
+ON DELETE CASCADE
+GO
+ALTER TABLE [dbo].[RequestDetails] CHECK CONSTRAINT [FK_RequestDetails_Request]
+GO
+ALTER TABLE [dbo].[SaleHistory]  WITH CHECK ADD  CONSTRAINT [FK_SaleHistory_Products] FOREIGN KEY([Id_product])
+REFERENCES [dbo].[Products] ([Id_product])
+ON DELETE CASCADE
+GO
+ALTER TABLE [dbo].[SaleHistory] CHECK CONSTRAINT [FK_SaleHistory_Products]
+GO
+ALTER TABLE [dbo].[SaleHistory]  WITH CHECK ADD  CONSTRAINT [FK_SaleHistory_SalePoint] FOREIGN KEY([Id_point])
+REFERENCES [dbo].[SalePoint] ([Id_point])
+ON DELETE CASCADE
+GO
+ALTER TABLE [dbo].[SaleHistory] CHECK CONSTRAINT [FK_SaleHistory_SalePoint]
+GO
+ALTER TABLE [dbo].[SalePoint]  WITH CHECK ADD  CONSTRAINT [FK_SalePoint_Partners] FOREIGN KEY([Id_partner])
+REFERENCES [dbo].[Partners] ([Id_partner])
+ON DELETE CASCADE
+GO
+ALTER TABLE [dbo].[SalePoint] CHECK CONSTRAINT [FK_SalePoint_Partners]
+GO
+ALTER TABLE [dbo].[Workshop]  WITH CHECK ADD  CONSTRAINT [FK_Workshop_Employee] FOREIGN KEY([Id_employee])
+REFERENCES [dbo].[Employee] ([Id_employee])
+ON DELETE SET NULL
+GO
+ALTER TABLE [dbo].[Workshop] CHECK CONSTRAINT [FK_Workshop_Employee]
+GO
+ALTER TABLE [dbo].[Workshop]  WITH CHECK ADD  CONSTRAINT [FK_Workshop_TypeWorkshop] FOREIGN KEY([Id_type])
+REFERENCES [dbo].[TypeWorkshop] ([Id_type_workshop])
+ON DELETE SET NULL
+GO
+ALTER TABLE [dbo].[Workshop] CHECK CONSTRAINT [FK_Workshop_TypeWorkshop]
+GO
